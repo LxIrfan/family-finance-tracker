@@ -35,7 +35,12 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 // 1) Replace these values with your Firebase project's Web App configuration.
-const firebaseConfig = { apiKey: "YOUR_API_KEY", authDomain: "YOUR_PROJECT_ID.firebaseapp.com", projectId: "YOUR_PROJECT_ID", appId: "YOUR_APP_ID" };
+const firebaseConfig = {
+  apiKey: "AIzaSyBb7xT66X5_qLbSGA-4B3fXBQhYxFETcoM",
+  authDomain: "family-finance-tracker-88ce2.firebaseapp.com",
+  projectId: "family-finance-tracker-88ce2",
+  appId: "1:1062927696650:web:ffc107384142f98143b0f3"
+};
 const firebaseReady = firebaseConfig.apiKey !== "YOUR_API_KEY" && firebaseConfig.projectId !== "YOUR_PROJECT_ID";
 let auth = null, db = null, cloudUser = null, cloudSaveTimer = null, cloudReady = false, profilePhone = '';
 if (firebaseReady) { firebase.initializeApp(firebaseConfig); auth = firebase.auth(); db = firebase.firestore(); auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{}); }
