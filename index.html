@@ -14,6 +14,75 @@
 .auth-brand{display:flex;align-items:center;gap:13px;margin-bottom:25px}.auth-logo{width:52px;height:52px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#c084fc,#6d28d9);font-size:26px;box-shadow:0 8px 28px #a855f766}.auth-brand strong{display:block;font-size:19px}.auth-brand small{color:#d9c7ef}.auth-card h2{font-size:25px;margin:0 0 7px}.auth-desc{color:#d6c5e9;font-size:13px;margin:0 0 22px;line-height:1.6}.auth-field{margin:13px 0}.auth-field label{display:block;font-size:12px;color:#e7d9f7;margin:0 0 7px}.auth-field input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff12;color:#fff;outline:none;font:inherit}.auth-field input::placeholder{color:#c4b1d8}.auth-field input:focus{border-color:#c084fc;box-shadow:0 0 0 3px #a855f733}.auth-submit{width:100%;margin-top:9px;padding:13px;border:0;border-radius:12px;color:white;font-weight:800;font-size:14px;cursor:pointer;background:linear-gradient(100deg,#a855f7,#6d28d9);box-shadow:0 8px 24px #9333ea55;transition:transform .2s,filter .2s}.auth-submit:hover{transform:translateY(-2px);filter:brightness(1.1)}.auth-switch{text-align:center;color:#d8c8e9;font-size:13px;margin:18px 0 0}.auth-switch button{border:0;background:none;color:#d8aaff;font-weight:800;cursor:pointer}.auth-error{display:none;background:#ffeff1;color:#a51e3b;border-radius:10px;padding:10px 12px;font-size:12px;margin:12px 0}.auth-error.show{display:block}.auth-screen[hidden]{display:none!important}
 .account-wrap{position:relative}.account-btn{border:1px solid #ffffff45;color:white;background:#ffffff12;border-radius:12px;padding:9px 12px;cursor:pointer;font:inherit}.account-menu{display:none;position:absolute;right:0;top:calc(100% + 10px);width:235px;padding:13px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:15px;box-shadow:0 18px 50px #16052630;z-index:50}.account-menu.open{display:block;animation:pop .18s ease-out}.account-menu strong{display:block;font-size:13px;overflow-wrap:anywhere}.account-menu small{display:block;color:var(--muted);font-size:11px;margin:4px 0 10px;overflow-wrap:anywhere}.account-menu button{width:100%;text-align:left;border:0;background:#f5efff;color:#5420a5;padding:10px;border-radius:9px;cursor:pointer;font-weight:700}.account-menu button+button{margin-top:6px;background:#fff0f2;color:#b42343}.sync-status{font-size:11px;color:#e4d3f8}.sync-status:before{content:'●';color:#86efac;margin-right:6px}
 @media(max-width:680px){.auth-card{padding:24px 20px}.top{align-items:flex-start}.top-actions{display:flex!important;flex-wrap:wrap;justify-content:flex-end}.account-btn{padding:8px 9px;font-size:12px}}
+
+/* Mobile-first refinements: desktop styles above remain unchanged */
+@media (max-width: 680px) {
+  html, body { width:100%; min-width:0; overflow-x:hidden; }
+  body { font-size:14px; -webkit-text-size-adjust:100%; }
+  .shell { display:block !important; width:100%; min-width:0; }
+  .main, .content, .page, .panel, .grid2, .grid3 { min-width:0; max-width:100%; }
+  .side { position:sticky; top:0; padding:8px 9px; border-radius:0 0 14px 14px; }
+  .nav { display:flex; gap:6px; overflow-x:auto; overflow-y:hidden; padding:1px 0 3px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .nav::-webkit-scrollbar { display:none; }
+  .nav button { flex:0 0 auto; padding:10px 12px; border-radius:10px; font-size:12px; }
+  .top { padding:16px 14px; display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap; }
+  .top > div:first-child { min-width:0; flex:1 1 100%; }
+  .top h1 { font-size:20px; line-height:1.25; overflow-wrap:anywhere; }
+  .top p { font-size:12px; line-height:1.45; }
+  .top-actions { width:100%; display:flex !important; justify-content:space-between; align-items:center; gap:7px; flex-wrap:wrap; }
+  .top-actions > .pill, .top-actions > .sync-status { display:none; }
+  .account-wrap { margin-left:auto; }
+  .account-btn { min-height:40px; padding:8px 12px; font-size:13px; }
+  .account-menu { right:0; max-width:calc(100vw - 28px); }
+  .content { padding:12px 10px 24px; }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:10px; }
+  .stat { min-width:0; padding:12px 11px; border-radius:13px; }
+  .stat .label { font-size:10px; line-height:1.35; }
+  .stat .value { font-size:clamp(17px,5vw,22px); line-height:1.2; overflow-wrap:anywhere; }
+  .stat .hint { font-size:10px; line-height:1.35; }
+  .grid2, .grid3 { grid-template-columns:minmax(0,1fr); gap:10px; margin-bottom:10px; }
+  .panel { padding:13px 11px; border-radius:14px; }
+  .panel-head { align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .panel h2 { font-size:15px; line-height:1.3; }
+  .panel-head .btn { padding:9px 11px; font-size:12px; }
+  .form-grid { grid-template-columns:minmax(0,1fr); gap:10px; }
+  .field, .field input, .field select { min-width:0; }
+  .field input, .field select { min-height:44px; font-size:16px; }
+  .field label { font-size:12px; }
+  .form-foot { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .form-foot .btn { min-height:44px; padding:10px 8px; }
+  .actions { width:100%; }
+  .actions .btn { flex:1 1 auto; }
+  .filter-row { display:grid; grid-template-columns:1fr 1fr; width:100%; gap:7px; }
+  .filter-row input { grid-column:1/-1; min-width:0; width:100%; min-height:42px; font-size:14px; }
+  .filter-row select { min-width:0; width:100%; min-height:42px; font-size:13px; }
+  .table-wrap { display:block; width:100%; max-width:100%; overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; border-radius:9px; }
+  table { min-width:680px; }
+  th, td { padding:10px 9px; font-size:11px; }
+  .chart { height:155px; gap:6px; }
+  .bar-col strong { font-size:10px; }
+  .bar-col span { font-size:10px; }
+  .summary-list { gap:10px; }
+  .notice { font-size:11px; padding:10px; }
+  .settings-row { align-items:flex-start; flex-direction:column; gap:9px; }
+  .settings-row > .actions, .settings-row > button, .settings-row > label { width:100%; }
+  .settings-row input { max-width:100%; }
+  .footer { padding:16px 8px; }
+  .toast { left:12px; right:12px; bottom:12px; text-align:center; }
+  .auth-screen { padding:14px; align-items:center; }
+  .auth-card { width:100%; max-width:430px; padding:23px 18px; border-radius:20px; }
+  .auth-card h2 { font-size:23px; }
+  .auth-field input { min-height:46px; font-size:16px; }
+}
+@media (max-width: 380px) {
+  .content { padding-left:8px; padding-right:8px; }
+  .stats { gap:6px; }
+  .stat { padding:10px 9px; }
+  .stat .value { font-size:17px; }
+  .nav button { padding:9px 10px; }
+  .top h1 { font-size:18px; }
+}
+
 </style></head>
 <body>
 <div class="auth-screen" id="authScreen"><div class="auth-card"><div class="auth-brand"><div class="auth-logo">₹</div><div><strong>Family Finance</strong><small>Private • Secure • Synced</small></div></div>
@@ -35,12 +104,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 // 1) Replace these values with your Firebase project's Web App configuration.
-const firebaseConfig = {
-  apiKey: "AIzaSyBb7xT66X5_qLbSGA-4B3fXBQhYxFETcoM",
-  authDomain: "family-finance-tracker-88ce2.firebaseapp.com",
-  projectId: "family-finance-tracker-88ce2",
-  appId: "1:1062927696650:web:ffc107384142f98143b0f3"
-};
+const firebaseConfig = { apiKey: "AIzaSyBb7xT66X5_qLbSGA-4B3fXBQhYxFETcoM", authDomain: "family-finance-tracker-88ce2.firebaseapp.com", projectId: "family-finance-tracker-88ce2", storageBucket: "family-finance-tracker-88ce2.firebasestorage.app", messagingSenderId: "1062927696650", appId: "1:1062927696650:web:ffc107384142f98143b0f3" };
 const firebaseReady = firebaseConfig.apiKey !== "YOUR_API_KEY" && firebaseConfig.projectId !== "YOUR_PROJECT_ID";
 let auth = null, db = null, cloudUser = null, cloudSaveTimer = null, cloudReady = false, profilePhone = '';
 if (firebaseReady) { firebase.initializeApp(firebaseConfig); auth = firebase.auth(); db = firebase.firestore(); auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{}); }
